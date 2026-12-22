@@ -1,0 +1,7 @@
+credentials.json
+token.json
+.env
+venv/
+__pycache__/
+processed.json
+processed_graph.json
