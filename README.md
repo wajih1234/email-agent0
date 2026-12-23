@@ -9,6 +9,19 @@ Nothing is saved to Gmail without human approval, and nothing is ever sent.
 - Writes draft replies for meeting requests and emails needing a reply
 - Accept or Refuse each draft in a Streamlit page
 
+```mermaid
+flowchart TD
+    G[Gmail inbox] -->|fetch latest emails, spam ignored| M[Already-processed check]
+    M -->|new emails only| T[Triage node: LLM classifies the email]
+    T -->|meeting or reply needed| R[Reply node: LLM writes a draft]
+    T -->|urgent, newsletter, ignore| E1[End]
+    R --> A[Approval node: graph pauses]
+    A -->|Accept| D[Create Gmail draft]
+    A -->|Refuse| E2[End]
+    D --> E3[End]
+    U[Streamlit page] -.->|shows the draft, resumes the graph| A
+```
+
 ## Tech
 Python, LangGraph, Gmail API (OAuth), OpenRouter, Streamlit
 
